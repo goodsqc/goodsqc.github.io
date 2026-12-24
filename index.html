@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoodsQC — Free Warehouse QC Photo Finder &amp; Cross-Border Shopping Reference</title>
+  <meta name="description" content="Official GoodsQC developer documentation, open-source Taobao/Weidian/1688 link parser, Discord QC Bot guide, and pre-shipment warehouse QC photo search platform covering 15.5M+ real QC photos across 860,000+ products." />
+  <link rel="canonical" href="https://goodsqc.github.io/" />
+  <meta property="og:title" content="GoodsQC — Free Warehouse QC Photo Finder &amp; Developer Hub" />
+  <meta property="og:description" content="Search 15.5M+ real warehouse QC photos across 860,000+ Taobao, Weidian, and 1688 listings. Open-source URL parser, supported shopping agents, and Discord QC Bot." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goodsqc.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "GoodsQC",
+        "url": "https://www.goodsqc.com/",
+        "email": "info@goodsqc.com",
+        "description": "Independent cross-border e-commerce quality-control (QC) photo search and product discovery platform indexing 15.5M+ warehouse inspection photos across 860,000+ products.",
+        "sameAs": [
+          "https://github.com/goodsqc",
+          "https://discord.gg/7VwCFxjuFJ",
+          "https://t.me/findsvip"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "GoodsQC QC Finder",
+        "url": "https://www.goodsqc.com/",
+        "applicationCategory": "ShoppingApplication",
+        "operatingSystem": "Web, Discord",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --surface: #131728;
+      --surface-2: #1a2038;
+      --border: #273052;
+      --text: #eef1ff;
+      --muted: #9aa5ce;
+      --accent: #5b3df5;
+      --accent-hover: #7257ff;
+      --green: #2dd4bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #181c3a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: #a594ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky; top: 0;
+      background: rgba(11, 13, 23, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent-hover); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(91, 61, 245, 0.16); border: 1px solid rgba(114, 87, 255, 0.4);
+      color: #c6bcff; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .subtitle { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.06rem; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid transparent; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-secondary { background: var(--surface-2); color: #fff; border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent-hover); text-decoration: none; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px; margin-bottom: 48px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; text-align: center;
+    }
+    .stat-num { font-size: 1.7rem; font-weight: 800; color: #fff; }
+    .stat-label { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    section { padding: 28px 0; }
+    h2 { font-size: 1.45rem; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .parser-box { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .parser-box input {
+      flex: 1; min-width: 240px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0c1020; color: #fff; font-size: 0.95rem;
+    }
+    .parser-box button {
+      padding: 12px 20px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+    }
+    .parser-box button:hover { background: var(--accent-hover); }
+    .parser-result {
+      margin-top: 14px; padding: 14px; border-radius: 10px;
+      background: #0c1020; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem;
+      display: none;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .repo-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .repo-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill {
+      padding: 7px 13px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); color: #dbe1ff; font-size: 0.88rem;
+    }
+    .pill:hover { border-color: var(--accent-hover); color: #fff; text-decoration: none; }
+    .press-list { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+    .press-list li {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px; font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 48px; padding: 28px 0 42px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://www.goodsqc.com/">Goods<span>QC</span></a>
+      <nav class="nav-links">
+        <a href="https://www.goodsqc.com/">QC Finder</a>
+        <a href="https://www.goodsqc.com/discord-bot">Discord Bot</a>
+        <a href="https://www.goodsqc.com/guide">User Guide</a>
+        <a href="https://www.goodsqc.com/faq">FAQ</a>
+        <a href="https://github.com/goodsqc">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Open-Source Tools &amp; Official Documentation Hub</div>
+      <h1>Free Warehouse QC Photo Finder for Cross-Border Shoppers</h1>
+      <p class="subtitle">
+        <a href="https://www.goodsqc.com/">GoodsQC</a> is an independent quality-control (QC) photo archive and product discovery platform indexing real warehouse inspection photos from Taobao, Weidian, and 1688 before international shipping.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.goodsqc.com/">Open GoodsQC QC Finder</a>
+        <a class="btn btn-secondary" href="https://discord.com/oauth2/authorize?client_id=1449963638357098526&amp;permissions=274878286912&amp;integration_type=0&amp;scope=bot+applications.commands">Add Discord QC Bot</a>
+        <a class="btn btn-secondary" href="https://github.com/goodsqc/china-shopping-link-parser">View Link Parser on GitHub</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num">15.5M+</div>
+          <div class="stat-label">Real Warehouse QC Photos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">860,000+</div>
+          <div class="stat-label">Indexed Marketplace Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">+50,000</div>
+          <div class="stat-label">New QC Photos Added Daily</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100% Free</div>
+          <div class="stat-label">No Account Required</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parser">
+      <div class="card">
+        <h2>Interactive Marketplace &amp; Agent Link Parser</h2>
+        <p style="color: var(--muted); font-size: 0.94rem;">
+          Paste any Taobao, Tmall, Weidian, 1688, or shopping-agent link (KakoBuy, Oopbuy, LitBuy, CNFans, ACBuy, AllChinaBuy, Superbuy, CSSBuy, JoyaBuy) to extract the canonical product ID and jump directly to its GoodsQC warehouse photo page. Powered by <a href="https://github.com/goodsqc/china-shopping-link-parser">china-shopping-link-parser</a>.
+        </p>
+        <div class="parser-box">
+          <input id="urlInput" type="url" placeholder="https://weidian.com/item.html?itemID=7823692828 or agent product URL..." />
+          <button type="button" onclick="runParser()">Parse &amp; Build QC Link</button>
+        </div>
+        <div id="parserResult" class="parser-result"></div>
+      </div>
+    </section>
+
+    <section id="repos">
+      <h2>Open-Source Repositories</h2>
+      <div class="grid-3">
+        <div class="card repo-card">
+          <h3><a href="https://github.com/goodsqc/china-shopping-link-parser">china-shopping-link-parser</a></h3>
+          <p>Zero-dependency JavaScript &amp; Python parser to normalize raw Taobao, Weidian, 1688, and multi-agent links into clean platform IDs and GoodsQC lookup URLs.</p>
+          <a href="https://github.com/goodsqc/china-shopping-link-parser">Explore Code &rarr;</a>
+        </div>
+        <div class="card repo-card">
+          <h3><a href="https://github.com/goodsqc/goodsqc">goodsqc (Reference &amp; Bot Guide)</a></h3>
+          <p>Pre-shipment warehouse QC inspection checklist, structured supported shopping-agent directory JSON, and Discord QC Bot setup instructions.</p>
+          <a href="https://github.com/goodsqc/goodsqc">Read Documentation &rarr;</a>
+        </div>
+        <div class="card repo-card">
+          <h3><a href="https://www.goodsqc.com/discord-bot">GoodsQC Discord QC Bot</a></h3>
+          <p>Bring instant warehouse photo search, keyword search, and visual image matching directly into any cross-border shopping Discord server.</p>
+          <a href="https://www.goodsqc.com/discord-bot">Configure Bot &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="supported">
+      <div class="card">
+        <h2>Supported Marketplaces &amp; Shopping Agent QC Finders</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">Direct entry points to dedicated QC photo search views on <a href="https://www.goodsqc.com/">goodsqc.com</a>:</p>
+        <div class="pill-grid">
+          <a class="pill" href="https://www.goodsqc.com/taobao-qc-finder">Taobao QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/weidian-qc-finder">Weidian QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/1688-qc-finder">1688 QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/kakobuy-qc-finder">KakoBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/oopbuy-qc-finder">Oopbuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/litbuy-qc-finder">LitBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/cnfans-qc-finder">CNFans QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/acbuy-qc-finder">ACBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/allchinabuy-qc-finder">AllChinaBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/superbuy-qc-finder">Superbuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/cssbuy-qc-finder">CSSBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/joyabuy-qc-finder">JoyaBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/hipobuy-qc-finder">Hipobuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/wheebuy-qc-finder">WheeBuy QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/usfans-qc-finder">USFans QC Finder</a>
+          <a class="pill" href="https://www.goodsqc.com/classification">Browse All Categories</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="press">
+      <div class="card">
+        <h2>Press &amp; Milestone Coverage</h2>
+        <ul class="press-list">
+          <li>
+            <strong>Yahoo Finance (Dec 2026)</strong> —
+            <a href="https://finance.yahoo.com/small-business/articles/goodsqcs-qc-finder-qc-checker-153000451.html">GoodsQC's QC Finder and QC Checker Platform Surpasses 15.5 Million Warehouse QC Photos</a>
+          </li>
+          <li>
+            <strong>Morningstar (Dec 2026)</strong> —
+            <a href="https://www.morningstar.com/news/accesswire/1563536msn/goodsqcs-qc-finder-and-qc-checker-platform-surpasses-155-million-warehouse-qc-photos">GoodsQC Surpasses 15.5 Million Warehouse QC Photos Across 860,000+ Products</a>
+          </li>
+          <li>
+            <strong>Markets Insider / Business Insider (Dec 2026)</strong> —
+            <a href="https://markets.businessinsider.com/newsroom/en/banking-and-financial-services/goodsqcs-qc-finder-and-qc-checker-platform-surpasses-15-5-million-wa-1563536-jhvuni">GoodsQC Warehouse QC Photo Search &amp; Discord Bot Milestone</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        GoodsQC is strictly an independent informational and warehouse QC photo reference platform. It does not sell products or process payments directly.
+      </p>
+      <p style="margin-top: 8px;">
+        <a href="https://www.goodsqc.com/">goodsqc.com</a> &middot;
+        <a href="https://www.goodsqc.com/about">About</a> &middot;
+        <a href="https://discord.gg/7VwCFxjuFJ">Official Discord</a> &middot;
+        <a href="mailto:info@goodsqc.com">info@goodsqc.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function normalizePlatform(raw) {
+      if (!raw) return null;
+      const v = String(raw).toLowerCase();
+      if (v.includes('weidian') || v === 'wd' || v === 'micro') return 'weidian';
+      if (v.includes('1688') || v === 'ali_1688' || v === 'ali1688') return '1688';
+      if (v.includes('taobao') || v.includes('tmall') || v === 'tb') return 'taobao';
+      return null;
+    }
+    function parseMarketplaceUrl(input) {
+      let raw = (input || '').trim();
+      if (!raw) return null;
+      try {
+        const u = new URL(raw);
+        const host = u.hostname.toLowerCase();
+        const nested = u.searchParams.get('url') || u.searchParams.get('link') || u.searchParams.get('productLink');
+        if (nested && /^https?:\/\//i.test(decodeURIComponent(nested))) {
+          const inner = parseMarketplaceUrl(decodeURIComponent(nested));
+          if (inner) return inner;
+        }
+        if (host.includes('weidian.com')) {
+          const id = u.searchParams.get('itemID') || u.searchParams.get('itemId') || (u.pathname.match(/(\d{6,})/) || [])[1];
+          if (id) return { platform: 'weidian', itemId: id };
+        }
+        if (host.includes('1688.com')) {
+          const id = (u.pathname.match(/offer\/(\d{6,})/) || [])[1] || u.searchParams.get('offerId');
+          if (id) return { platform: '1688', itemId: id };
+        }
+        if (host.includes('taobao.com') || host.includes('tmall.com')) {
+          const id = u.searchParams.get('id') || (u.pathname.match(/i(\d{6,})\.htm/) || [])[1];
+          if (id) return { platform: 'taobao', itemId: id };
+        }
+        const shopType = u.searchParams.get('shop_type') || u.searchParams.get('platform') || u.searchParams.get('source') || u.searchParams.get('channel');
+        const id = u.searchParams.get('id') || u.searchParams.get('itemId') || u.searchParams.get('itemID') || u.searchParams.get('spuNo');
+        const p = normalizePlatform(shopType);
+        if (p && id && /^\d{6,}$/.test(id)) return { platform: p, itemId: id };
+        const pathMatch = u.pathname.match(/\/(?:product|item)\/(weidian|taobao|1688|wd|tb|ali_1688)\/(\d{6,})/i);
+        if (pathMatch) {
+          const np = normalizePlatform(pathMatch[1]);
+          if (np) return { platform: np, itemId: pathMatch[2] };
+        }
+      } catch (e) { return null; }
+      return null;
+    }
+    function runParser() {
+      const box = document.getElementById('parserResult');
+      const res = parseMarketplaceUrl(document.getElementById('urlInput').value);
+      box.style.display = 'block';
+      if (!res) {
+        box.innerHTML = '<span style="color:#f87171;">Could not extract a Taobao, Weidian, or 1688 item ID from that URL. Try pasting a full product or shopping-agent URL.</span>';
+        return;
+      }
+      const qcUrl = `https://www.goodsqc.com/product/${res.platform}/${res.itemId}`;
+      box.innerHTML = `Platform: <strong style="color:#2dd4bf">${res.platform}</strong> | Item ID: <strong>${res.itemId}</strong><br/>GoodsQC URL: <a href="${qcUrl}" target="_blank" rel="noopener">${qcUrl}</a>`;
+    }
+  </script>
+</body>
+</html>
