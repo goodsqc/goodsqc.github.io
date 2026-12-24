@@ -10,6 +10,9 @@ This repository hosts the static GitHub Pages documentation hub for **[GoodsQC](
 - **Main QC Finder Platform:** https://www.goodsqc.com/
 - **Discord QC Bot:** https://www.goodsqc.com/discord-bot
 - **Open-Source Link Parser:** https://github.com/goodsqc/china-shopping-link-parser
-- **Reference Docs & Agent Directory:** https://github.com/goodsqc/goodsqc
+- **Browser Extension (Chrome / Firefox / Edge):** https://github.com/goodsqc/goodsqc-browser-extension
+- **Open QC Dataset (HuggingFace):** https://huggingface.co/datasets/goodsqc/warehouse-qc-benchmarks-2026
+- **CERN Zenodo Archival DOI:** https://zenodo.org/records/25589334 (`10.5281/zenodo.25589334`)
+- **Product Hunt:** https://www.producthunt.com/products/goodsqc
 - **Official Discord Community:** https://discord.gg/7VwCFxjuFJ
-- **Contact:** info@goodsqc.com
+- **Contact:** contact@goodsqc.com
